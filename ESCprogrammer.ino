@@ -13,10 +13,6 @@ void loop() {
   if (Serial.available() > 0) { //if a character is available
     char command = Serial.read(); //character that is a command
    
-    if (isDigit(command)) {
-       ESC.writeMicroseconds(command);
-    }
-    else{
     if (command == 'q') {
       ESC.writeMicroseconds(1000); // minimum
       Serial.println("Throttle set to 0%");
@@ -26,12 +22,8 @@ void loop() {
       Serial.println("Throttle set to 50%");
     }
     else if (command == 'e') {
-      ESC.writeMicroseconds(200); // stop
+      ESC.writeMicroseconds(2000); // full speed
       Serial.println("Throttle set to 100%");
-    }
-    else{
-      ESC.writeMicroseconds(command)
-      }
     }
   }
 }
